@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id            Int      @id @default(autoincrement())
+  nombre        String
+  email         String   @unique
+  password_hash String
+  rol           String   @default("CLIENTE") // CLIENTE o ADMIN
+  ventas        Venta[]
+}
+
+model Producto {
+  id          Int               @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  precio      Float
+  stock       Int               @default(0)
+  imagenes    ImagenProducto[]
+  detalles    DetalleVenta[]
+}
+
+model ImagenProducto {
+  id         Int      @id @default(autoincrement())
+  url        String
+  productoId Int
+  producto   Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+}
+
+model Venta {
+  id               Int            @id @default(autoincrement())
+  usuarioId        Int
+  usuario          Usuario        @relation(fields: [usuarioId], references: [id])
+  total            Float
+  estado           String         @default("recibido") // recibido, envio, entregado
+  direccionEntrega String
+  detalles         DetalleVenta[]
+}
+
+model DetalleVenta {
+  id           Int      @id @default(autoincrement())
+  ventaId      Int
+  venta        Venta    @relation(fields: [ventaId], references: [id], onDelete: Cascade)
+  productoId   Int
+  producto     Producto @relation(fields: [productoId], references: [id])
+  cantidad     Int
+  precioUnidad Float
+}

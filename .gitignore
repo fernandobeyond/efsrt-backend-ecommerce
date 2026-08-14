@@ -1,0 +1,11 @@
+node_modules
+.env
+
+/generated/prisma
+credenciales-gcp.json
+
+# Configuraciones de IA y Editores Locales
+.agents
+.claude
+.windsurf
+.vscode
