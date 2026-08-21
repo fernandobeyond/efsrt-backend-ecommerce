@@ -47,27 +47,27 @@ El proyecto implementa una **Arquitectura en Capas Decoplada** (Controladores - 
 
 ```mermaid
 graph TD
-    Client[📱 Cliente / Web Frontend] -->|Petición HTTP / JSON / Multipart| Index[🚀 index.js - Servidor Express]
+    Client["📱 Cliente / Web Frontend"] -->|"Petición HTTP / JSON / Multipart"| Index["🚀 index.js - Servidor Express"]
     
-    subgraph Capa Middleware & Seguridad
-        Index --> Helmet[🛡️ Helmet Security Headers]
-        Index --> RateLimit[⏱️ Express Rate Limiter]
-        Index --> AuthMW[🔐 Auth & Role Middleware]
-        Index --> UploadMW[📁 Multer Memory Storage]
+    subgraph "Capa Middleware & Seguridad"
+        Index --> Helmet["🛡️ Helmet Security Headers"]
+        Index --> RateLimit["⏱️ Express Rate Limiter"]
+        Index --> AuthMW["🔐 Auth & Role Middleware"]
+        Index --> UploadMW["📁 Multer Memory Storage"]
     end
     
-    subgraph Capa de Rutas & Controladores
-        AuthMW --> AuthCtrl[👤 Auth Controller]
-        UploadMW --> ProdCtrl[📦 Product Controller]
-        AuthMW --> SalesCtrl[🛒 Sales Controller - ACID Transactions]
+    subgraph "Capa de Rutas & Controladores"
+        AuthMW --> AuthCtrl["👤 Auth Controller"]
+        UploadMW --> ProdCtrl["📦 Product Controller"]
+        AuthMW --> SalesCtrl["🛒 Sales Controller - ACID Transactions"]
     end
     
-    subgraph Capa de Servicios y Persistencia
-        ProdCtrl -->|Upload Buffers| GCS[☁️ Google Cloud Storage]
-        ProdCtrl -->|Prisma Client| PrismaORM[💎 Prisma ORM 7]
-        AuthCtrl -->|Prisma Client| PrismaORM
-        SalesCtrl -->|prisma.$transaction| PrismaORM
-        PrismaORM -->|@prisma/adapter-pg| Postgres[(🐘 PostgreSQL Database)]
+    subgraph "Capa de Servicios y Persistencia"
+        ProdCtrl -->|"Upload Buffers"| GCS["☁️ Google Cloud Storage"]
+        ProdCtrl -->|"Prisma Client"| PrismaORM["💎 Prisma ORM 7"]
+        AuthCtrl -->|"Prisma Client"| PrismaORM
+        SalesCtrl -->|"prisma.$transaction"| PrismaORM
+        PrismaORM -->|"@prisma/adapter-pg"| Postgres[("🐘 PostgreSQL Database")]
     end
 ```
 
