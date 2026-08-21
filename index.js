@@ -35,8 +35,8 @@ app.use(express.urlencoded({ extended: true }));
 
 // --- Enrutadores de la API ---
 app.use('/api/auth', authRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/sales', salesRoutes);
+app.use('/api/productos', productRoutes);
+app.use('/api/ventas', salesRoutes);
 
 // --- Ruta de Verificación de Estado (Health Check) ---
 app.get('/', (req, res) => {
